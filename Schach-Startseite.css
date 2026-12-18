@@ -1,0 +1,623 @@
+
+/* ==================================================
+   ULTIMATE CHESS 2.0
+   Premium Chess Experience
+   ================================================== */
+
+/* 1. DESIGN SYSTEM */
+
+:root {
+    --gold: #c9a44c;
+    --gold-light: #f3d98e;
+    --gold-dark: #94702e;
+
+    --bg: #090b10;
+    --surface: rgba(25, 28, 37, 0.88);
+    --surface-light: rgba(255,255,255,0.045);
+
+    --border: rgba(201,164,76,0.22);
+    --text: #f7f7fa;
+    --muted: #9da2af;
+
+    --success: #48c78e;
+    --danger: #ff626c;
+
+    --radius: 22px;
+    --transition: 0.25s ease;
+}
+
+/* 2. RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px 24px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(201,164,76,0.12),
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(8,10,15,0.86),
+            rgba(8,10,15,0.96)
+        ),
+        url("Hintergrund.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* 3. SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0c11;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #5b4929;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* 4. HEADINGS */
+
+h1 {
+    margin-top: 65px;
+    margin-bottom: 15px;
+
+    font-size: clamp(42px, 7vw, 78px);
+    font-weight: 850;
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        115deg,
+        #ffffff 10%,
+        #f3d98e 50%,
+        #b58b35 90%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 5px 25px rgba(201,164,76,0.18));
+}
+
+h2 {
+    margin: 60px 0 18px;
+
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 750;
+
+    color: var(--gold-light);
+}
+
+p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* 5. MUSIC BUTTON */
+
+#musicButton {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    padding: 12px 19px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: rgba(25,28,37,0.8);
+    backdrop-filter: blur(15px);
+
+    color: white;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#musicButton:hover {
+    color: #111;
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(201,164,76,0.2);
+}
+
+/* 6. LEVEL SELECTOR */
+
+#Level-Tabelle {
+    width: 100%;
+    max-width: 1250px;
+
+    margin: 35px auto;
+    border-collapse: separate;
+    border-spacing: 14px;
+}
+
+#Level-Tabelle th {
+    height: 165px;
+    padding: 20px;
+
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.16);
+
+    transition: var(--transition);
+}
+
+#Level-Tabelle a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: var(--gold-light);
+    text-decoration: none;
+
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+
+    transition: var(--transition);
+}
+
+#Level-Tabelle th:hover {
+    transform: translateY(-8px) scale(1.015);
+
+    background: rgba(201,164,76,0.10);
+    border-color: var(--gold);
+
+    box-shadow: 0 15px 40px rgba(201,164,76,0.12);
+}
+
+#Level-Tabelle a:hover {
+    color: white;
+}
+
+/* 7. CHESS LAYOUT */
+
+.chess-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(320px, 0.8fr);
+
+    align-items: center;
+
+    gap: clamp(25px, 4vw, 55px);
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 55px auto;
+}
+
+/* 8. CHESS BOARD */
+
+.chess-board {
+    min-width: 0;
+    position: relative;
+
+    padding: 12px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(201,164,76,0.16),
+        rgba(255,255,255,0.025)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 65px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.chess-board img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 16px;
+
+    transition: transform 0.3s ease;
+}
+
+.chess-board img:hover {
+    transform: scale(1.008);
+}
+
+/* 9. QUIZ PANEL */
+
+.quiz {
+    width: 100%;
+    min-width: 0;
+
+    padding: clamp(22px, 3vw, 35px);
+
+    background: var(--surface);
+    backdrop-filter: blur(22px);
+
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    text-align: left;
+
+    box-shadow:
+        0 25px 65px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+
+    transition: border-color var(--transition);
+}
+
+.quiz h2 {
+    margin: 0 0 20px;
+
+    font-size: 27px;
+    color: var(--gold-light);
+}
+
+.quiz p {
+    margin-bottom: 20px;
+}
+
+/* 10. INPUT FIELDS */
+
+.quiz input:not([type="radio"]):not([type="checkbox"]) {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px 16px;
+
+    background: rgba(8,10,15,0.75);
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+
+    color: white;
+    font-size: 16px;
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.quiz input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 4px rgba(201,164,76,0.10);
+}
+
+.quiz input::placeholder {
+    color: #777e8d;
+}
+
+/* 11. BUTTONS */
+
+.quiz button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    margin-top: 16px;
+    padding: 13px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #f0d48a,
+        #bd923b
+    );
+
+    border: none;
+    border-radius: 13px;
+
+    color: #15130e;
+    font-size: 15px;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.quiz button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(201,164,76,0.25);
+
+    filter: brightness(1.1);
+}
+
+.quiz button:active {
+    transform: scale(0.97);
+}
+
+.quiz button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 12. ANSWER OPTIONS */
+
+.answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin: 22px 0;
+}
+
+.answers label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 54px;
+    padding: 14px 16px;
+
+    background: var(--surface-light);
+
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 14px;
+
+    color: #e7e8ec;
+    font-size: 15px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.answers label:hover {
+    background: rgba(201,164,76,0.09);
+    border-color: rgba(201,164,76,0.55);
+
+    transform: translateX(4px);
+}
+
+.answers label:has(input:checked) {
+    background: rgba(201,164,76,0.14);
+    border-color: var(--gold);
+
+    color: white;
+}
+
+.answers input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+/* 13. RESULT AREA */
+
+#result {
+    min-height: 25px;
+    margin-top: 20px;
+
+    font-size: 16px;
+    font-weight: 750;
+
+    transition: var(--transition);
+}
+
+#result.correct {
+    color: var(--success);
+}
+
+#result.wrong {
+    color: var(--danger);
+}
+
+/* 14. FEEDBACK ANIMATIONS */
+
+@keyframes correctAnswer {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+    100% { transform: scale(1); }
+}
+
+@keyframes wrongAnswer {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.quiz.correct {
+    border-color: var(--success);
+    animation: correctAnswer 0.35s ease;
+}
+
+.quiz.wrong {
+    border-color: var(--danger);
+    animation: wrongAnswer 0.35s ease;
+}
+
+/* 15. KEYBOARD ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+/* 16. TABLET */
+
+@media (max-width: 1000px) {
+
+    .chess-container {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+        gap: 28px;
+    }
+
+    .quiz {
+        text-align: left;
+    }
+
+    .chess-board {
+        width: 100%;
+    }
+}
+
+/* 17. SMARTPHONE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px 12px;
+        background-attachment: scroll;
+    }
+
+    h1 {
+        margin-top: 25px;
+        font-size: clamp(34px, 10vw, 45px);
+        letter-spacing: 1px;
+    }
+
+    h2 {
+        margin-top: 35px;
+        font-size: 27px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    #musicButton {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        margin-bottom: 12px;
+    }
+
+    #Level-Tabelle {
+        border-spacing: 7px;
+    }
+
+    #Level-Tabelle tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #Level-Tabelle th {
+        width: calc(50% - 8px);
+        height: 105px;
+        padding: 10px;
+    }
+
+    #Level-Tabelle a {
+        font-size: 15px;
+    }
+
+    .chess-container {
+        margin: 30px auto;
+        gap: 20px;
+    }
+
+    .chess-board {
+        padding: 7px;
+        border-radius: 17px;
+    }
+
+    .chess-board img {
+        border-radius: 11px;
+    }
+
+    .quiz {
+        padding: 21px 16px;
+        border-radius: 19px;
+    }
+
+    .quiz h2 {
+        font-size: 23px;
+    }
+
+    .answers label {
+        font-size: 14px;
+    }
+}
+
+/* 18. VERY SMALL SCREENS */
+
+@media (max-width: 380px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #Level-Tabelle th {
+        width: 100%;
+        height: 85px;
+    }
+
+    .quiz {
+        padding: 17px 12px;
+    }
+}
+
+/* 19. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Ultimate Chess Level 6</title>
+    <meta charset="UTF-8">
+
+    <link rel="icon" href="favicon.png">
+
+    <link rel="stylesheet" href="Schach-Startseite.css">
+    <script src="Schach-Startseite.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Ultimate Chess</h1>
+    <h2>Level 6 – Unmöglich</h2>
+<div class="chess-container">
+
+    <!-- Schachfeld -->
+    <div class="chess-board">
+        <img src="level6.png" alt="Schachaufgabe">
+    </div>
+	<body data-answer="Turm G1">
+    <!-- Antwortbereich -->
+   <div class="quiz" data-answers="Turm G1|Turm G2|Turm G3|Turm G4">
+    <h2>Welcher ist der beste Zug für Schwarz?</h2>
+
+    <input
+        type="text"
+        id="answer"
+        placeholder="z.B.Bauer A1"
+    >
+
+    <button onclick="checkAnswer()">
+        Antwort überprüfen
+    </button>
+
+    <p id="result"></p>
+</div>
+	
+
+</div>
+<button onclick="window.location.href='startseite (2).html'">
+    ⬅ Zurück zur Startseite
+</button>
+
+
+
+</body>
+</html>
