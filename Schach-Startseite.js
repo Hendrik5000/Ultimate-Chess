@@ -20,6 +20,23 @@ function toggleMusic() {
 
 
 // Antwort überprüfen
+let moveSound;
+
+function playMoveSound() {
+    if (!moveSound) {
+        moveSound = new Audio("sounds/chess-piece-placement.mp3");
+        moveSound.preload = "auto";
+    }
+
+    moveSound.currentTime = 0;
+    const playback = moveSound.play();
+    if (playback && typeof playback.catch === "function") {
+        playback.catch(error => {
+            console.warn("Zugsound konnte nicht abgespielt werden:", error);
+        });
+    }
+}
+
 function checkAnswer() {
     const input = document.getElementById("answer");
     const result = document.getElementById("result");
@@ -39,6 +56,8 @@ function checkAnswer() {
         result.textContent = "Bitte gib zuerst einen Zug ein.";
         return;
     }
+
+    playMoveSound();
 
     if (erlaubteAntworten.includes(nutzerAntwort)) {
         result.textContent = "Richtig! Super Zug.";
